@@ -211,6 +211,6 @@ Three complete segmentation pipelines in a single notebook:
 
 ## Authors
 
-ZOUAK Douae
-OUALI Yassine
+ZOUAK Douae,
+OUALI Yassine,
 SQUALLI EL HOUSSAINI Hachem
