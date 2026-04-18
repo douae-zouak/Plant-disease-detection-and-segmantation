@@ -1,0 +1,11 @@
+Metric,Value
+Top-1 Accuracy,0.9071
+Top-3 Accuracy,0.9690
+Top-5 Accuracy,0.9816
+Macro F1,0.6407
+Weighted F1,0.9080
+Macro Precision,0.6449
+Macro Recall,0.6608
+ECE (Calibration),0.0832
+Avg Confidence,0.8242
+Val-Test Gap,0.0113

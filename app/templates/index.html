@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeafScan AI — Multi-Model Benchmark</title>
+  <meta name="description" content="AI-powered plant disease detection benchmark comparing MobileNet, EfficientNet, ResNet-50, ViT, and Final Model with Grad-CAM and Attention Map visualizations." />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">
+      <div class="logo-icon"><i data-lucide="leaf"></i></div>
+      <div class="logo-text">
+        <h1>LeafScan AI</h1>
+        <span>Multi-Model Benchmark</span>
+      </div>
+    </div>
+    <div class="header-badge">
+      <div class="status-dot"></div>
+      FastAPI · PyTorch · 5 Models
+    </div>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tag">
+      <i data-lucide="sparkles" class="icon-xs"></i>
+      Multi-Model XAI Benchmark
+    </div>
+    <h2>Compare. Explain. Segment.</h2>
+    <p>Upload a leaf image and instantly benchmark <strong>5 models</strong> side-by-side — with Grad-CAM and Attention Map visualizations for every prediction.</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     MAIN WORKSPACE
+══════════════════════════════════════════════════ -->
+<main>
+<div class="container">
+
+  <!-- ── Step 1: Upload ───────────────────────────────────────── -->
+  <div class="glass-card" style="margin-bottom:20px">
+    <div class="card-label">Step 1 — Upload Leaf Image</div>
+    <div class="upload-zone" id="upload-zone">
+      <div class="upload-placeholder">
+        <span class="upload-icon"><i data-lucide="image-plus"></i></span>
+        <p class="upload-title">Drag &amp; drop a leaf photo here</p>
+        <p class="upload-sub">JPG · PNG · WEBP · max 20 MB</p>
+        <button class="upload-btn" id="browse-btn" type="button">
+          <i data-lucide="folder-open" class="icon-sm"></i>
+          Browse Files
+        </button>
+      </div>
+      <img id="preview-img" src="" alt="Preview" />
+      <div class="change-img-btn" id="change-btn">
+        <i data-lucide="pencil" class="icon-xs"></i>
+        Change image
+      </div>
+    </div>
+    <input type="file" id="file-input" accept="image/*" style="display:none" />
+  </div>
+
+
+  <!-- ── Step 2: Configure ────────────────────────────────────── -->
+  <div class="glass-card" style="margin-bottom:20px">
+    <div class="card-label">Step 2 — Configure Benchmark</div>
+
+    <div class="config-row">
+
+      <!-- Models info pill -->
+      <div class="models-info-block">
+        <div class="model-section-title">
+          <i data-lucide="cpu" class="icon-sm"></i>
+          Classifiers (all run in parallel)
+        </div>
+        <div class="models-pill-row">
+          <span class="model-info-pill">
+            <i data-lucide="smartphone" class="icon-xs"></i> MobileNet-V3
+          </span>
+          <span class="model-info-pill">
+            <i data-lucide="zap" class="icon-xs"></i> EfficientNet-B0
+          </span>
+          <span class="model-info-pill">
+            <i data-lucide="layers" class="icon-xs"></i> ResNet-50
+          </span>
+          <span class="model-info-pill">
+            <i data-lucide="grid-2x2" class="icon-xs"></i> ViT-B/16
+          </span>
+          <span class="model-info-pill accent">
+            <i data-lucide="trophy" class="icon-xs"></i> Final Model
+          </span>
+        </div>
+      </div>
+
+      <div class="config-divider"></div>
+
+      <!-- Phase -->
+      <div class="config-section">
+        <div class="model-section-title">
+          <i data-lucide="database" class="icon-sm"></i>
+          Dataset Variant
+        </div>
+        <div class="phase-toggle">
+          <button class="phase-btn active" id="phase-pv" data-phase="phase2_pv">
+            <i data-lucide="leaf" class="icon-xs"></i> PlantVillage
+          </button>
+          <button class="phase-btn" id="phase-pd" data-phase="phase3_pd">
+            <i data-lucide="trees" class="icon-xs"></i> PlantDoc
+          </button>
+        </div>
+      </div>
+
+      <div class="config-divider"></div>
+
+      <!-- Segmentation -->
+      <div class="config-section">
+        <div class="model-section-title">
+          <i data-lucide="map" class="icon-sm"></i>
+          Segmentation
+          <span class="badge">optional</span>
+        </div>
+        <div class="seg-inline-cards" id="seg-cards">
+          <label class="seg-inline-card selected" data-model="none" id="card-seg-none">
+            <input type="radio" name="segmentation" value="none" checked />
+            <i data-lucide="ban" class="icon-xs"></i>
+            None
+            <div class="inline-check"></div>
+          </label>
+          <label class="seg-inline-card" data-model="maskrcnn" id="card-maskrcnn">
+            <input type="radio" name="segmentation" value="maskrcnn" />
+            <i data-lucide="shapes" class="icon-xs"></i>
+            Mask R-CNN
+            <span class="unavail-tag" style="display:none">Unavailable</span>
+            <div class="inline-check"></div>
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ── Analyze Button ──────────────────────────────────────── -->
+  <div class="analyze-wrap">
+    <button class="analyze-btn" id="analyze-btn" type="button" disabled>
+      <div class="btn-spinner"></div>
+      <i data-lucide="bar-chart-2" class="btn-icon icon-sm"></i>
+      <span class="btn-text">Run Benchmark</span>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════════
+       RESULTS PANEL
+  ══════════════════════════════════════════════════ -->
+  <div id="results-panel">
+
+    <!-- Header row -->
+    <div class="results-header">
+      <div class="results-title">
+        <div class="dot"></div>
+        Benchmark Results
+      </div>
+      <div class="results-meta" id="results-meta">—</div>
+    </div>
+
+    <!-- Benchmark grid (model cards) -->
+    <div class="benchmark-grid" id="benchmark-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Segmentation section -->
+    <div id="seg-section"></div>
+
+    <div style="height:32px"></div>
+  </div><!-- /#results-panel -->
+
+</div><!-- /.container -->
+</main>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    LeafScan AI · Built with <span>FastAPI</span> + <span>PyTorch</span> · <span>5-Model Benchmark</span>
+  </div>
+</footer>
+
+<script src="/static/js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+</script>
+</body>
+</html>
